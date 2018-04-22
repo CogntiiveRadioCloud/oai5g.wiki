@@ -37,6 +37,18 @@ uname -a
 ``` 
 If you still see the generic kernal, you have to select the kernal manually while rebooting from Advanced Option
 or to set it to be the default accross system rebooting.
+```
+1. Download ubuntustudio-default-settings package from http://packages.ubuntu.com/trusty/ubuntustudio-default-settings & Extract it.
+```
+
+```
+2. Copy 09_lowlatency file to /etc/grub.d/
+```
+```
+3. sudo update-grub
+```
+
+Another tested Option: 
 1. to know the exact installed kernal name ID.
 ```bash 
 grep menuentry /boot/grub/grub.cfg
@@ -46,7 +58,12 @@ grep menuentry /boot/grub/grub.cfg
 sudo grub-set-default "Ubuntu, with Linux 4.8.0-36-lowlatency"
 sudo grub-reboot "Ubuntu, with Linux 4.8.0-36-lowlatency"
 sudo update-grub
-``` 
+```
+
+
+
+
+
 #### OAI Power Management
 OAI requires to Remove all power management features in the BIOS (sleep states, in particular C-states) and CPU frequency scaling (Intel SpeedStep) so OAI can run with the maximum CPU clock 100% in performance mode and avoid  any scaling, also make sure to disable the p-state driver 
 
